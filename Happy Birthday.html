@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Nafeesa</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff69b4, #8a2be2);
+  font-family: Arial, sans-serif;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* MAIN BOX */
+.container {
+  background: rgba(255,255,255,0.15);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 700px;
+}
+
+/* COUNTDOWN */
+#countdown {
+  font-size: 36px;
+  margin-top: 20px;
+}
+
+/* MESSAGE */
+#message {
+  display: none;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* BALLOONS */
+.balloon {
+  position: absolute;
+  bottom: -150px;
+  width: 60px;
+  height: 80px;
+  border-radius: 50%;
+  animation: float 8s infinite;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  width: 2px;
+  height: 40px;
+  background: white;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BALLOONS -->
+<div class="balloon" style="left:10%; background:pink;"></div>
+<div class="balloon" style="left:30%; background:purple; animation-delay:2s;"></div>
+<div class="balloon" style="left:50%; background:red; animation-delay:4s;"></div>
+<div class="balloon" style="left:70%; background:white; animation-delay:1s;"></div>
+<div class="balloon" style="left:90%; background:hotpink; animation-delay:3s;"></div>
+
+<div class="container">
+  <h1 id="title">🎉 Nafeesa’s Birthday Countdown 🎉</h1>
+  <div id="countdown"></div>
+
+  <div id="message">
+    <h1><b>Happy Birthday Nafeesa 🤍</b></h1>
+
+    <p>
+    Can you believe we’ve been together since 3rd standard?
+    We’ve literally grown up side by side from silly kids to whatever we are now,
+    and I honestly can’t imagine my life without you in it.
+    </p>
+
+    <p>
+    We’ve been through so many highs and lows together, so many laughs,
+    so many talks, and even this long distance could not change what we have.
+    </p>
+
+    <p>
+    You are not just my best friend, you are my comfort,
+    my safe place, the person I run to with everything.
+    </p>
+
+    <p>
+    I am so proud of you and everything you are becoming.
+    Thank you for always being there for me.
+    </p>
+
+    <p><b>Always you 🤍</b></p>
+  </div>
+</div>
+
+<script>
+const birthday = new Date("January 29, 2026 00:00:00").getTime();
+
+setInterval(function () {
+  const now = new Date().getTime();
+  const distance = birthday - now;
+
+  if (distance <= 0) {
+    document.getElementById("countdown").style.display = "none";
+    document.getElementById("title").style.display = "none";
+    document.getElementById("message").style.display = "block";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    days + " Days " + hours + " Hours " + minutes + " Minutes " + seconds + " Seconds";
+}, 1000);
+</script>
+
+</body>
+</html>
